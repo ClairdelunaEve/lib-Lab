@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Tauri & Rust ---
+# Rustのビルド生成物（非常に重く、環境依存のため必須）
+src-tauri/target
+# Tauriが自動生成するアイコンやメタデータ
+src-tauri/gen
+# サイドカーなどのバイナリ
+src-tauri/binaries
+# Rustの依存関係ロック（チーム開発なら上げるべきですが、個人開発でバイナリ不整合を避けたいなら管理外もあり。基本は管理しますが、target直下は除外必須）
+
+# --- Database ---
+# SQLiteの実体ファイル（個人情報やバイナリ差分肥大化を防ぐため）
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# --- Desktop OS specific ---
+# macOSのフォルダ属性ファイル
+.DS_Store
+# Windowsの縮小版キャッシュ
+Thumbs.db
+
+# --- Security & Credentials ---
+# 将来的にAPIキーなどを入れる場合
+.env
+# Tauriの署名用秘密鍵（漏洩厳禁）
+*.key

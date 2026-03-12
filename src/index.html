@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri App</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- <main class="container">
+      <h1>lib-Lab</h1>
+      <p>Click on the Tauri logo to learn more about the framework</p>
+
+      <form class="row" id="search-form">
+        <input id="search-input" placeholder="Enter a ISBN or Keyword..." />
+        <button type="submit">Search</button>
+      </form>
+      <p id="search-result"></p>
+      <input id="isbn-input"></input>
+      <input id="title-input"></input>
+      <input id="author-input"></input>
+    </main> -->
+    <div class="container">
+  <h2>📚 lib-Lab</h2>
+
+  <form id="search-form" class="search-box">
+    <input type="text" id="search-input" placeholder="ISBNを入力して検索..." />
+    <button type="submit">検索</button>
+  </form>
+
+  <p id="search-result" class="status-msg"></p>
+
+  <hr />
+
+  <div class="book-details">
+    <div class="cover-area">
+      <img id="book-cover" src="" alt="書影" style="display: none;" />
+      <div id="no-image" class="placeholder">No Image</div>
+    </div>
+
+    <div class="form-area">
+      <div class="input-group">
+        <label>ISBN</label>
+        <input type="text" id="isbn-input" placeholder="10桁または13桁（任意）" />
+      </div>
+      <div class="input-group">
+        <label>タイトル</label>
+        <input type="text" id="title-input" placeholder="本のタイトル" />
+      </div>
+      <div class="input-group">
+        <label>著者</label>
+        <input type="text" id="author-input" placeholder="著者名" />
+      </div>
+      
+      <button id="register-btn" class="primary-btn">この内容で登録する</button>
+    </div>
+  </div>
+</div>
+  </body>
+</html>
