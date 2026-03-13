@@ -5,6 +5,15 @@
   "windows": ["main"],
   "permissions": [
     "core:default",
-    "opener:default"
+    "opener:default",
+    "sql:default",
+    {
+      "identifier": "sql:allow-execute",
+      "allow": [{ "path": "library.db" }]
+    },
+    {
+      "identifier": "sql:allow-select",
+      "allow": [{ "path": "library.db" }]
+    }
   ]
 }

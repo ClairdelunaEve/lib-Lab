@@ -1,7 +1,5 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 use serde::{Deserialize, Serialize};
-// use quick_xml::events::Event;
-// use quick_xml::reader::Reader;
 
 #[derive(Serialize, Deserialize, Clone)]
 pub struct Book {
@@ -15,12 +13,7 @@ pub struct Book {
 }
 
 #[tauri::command]
-fn output(name: &str) -> String {
-    format!("Result: {}", name)
-}
-
-#[tauri::command]
-async fn search_book(isbn: String) -> Result<Option<Book>, String> {
+async fn api_search_book(isbn: String) -> Result<Option<Book>, String> {
     // Google Books APIのエンドポイント
     let url = format!("https://www.googleapis.com/books/v1/volumes?q=isbn:{}", isbn);
     
@@ -65,11 +58,36 @@ async fn search_book(isbn: String) -> Result<Option<Book>, String> {
     Ok(None)
 }
 
+// データベース初期化
+use tauri_plugin_sql::{Migration, MigrationKind};
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // マイグレーション（初期化・構造変更）の定義
+    let migrations = vec![
+        Migration {
+            version: 1,
+            description: "create_books_table",
+            sql: "CREATE TABLE IF NOT EXISTS books (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                isbn TEXT,
+                title TEXT NOT NULL,
+                author TEXT,
+                cover_url TEXT,
+                location TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            );",
+            kind: MigrationKind::Up,
+        }
+    ];
+
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![search_book,output])
+        .plugin(
+            tauri_plugin_sql::Builder::default()
+                .add_migrations("sqlite:library.db", migrations) // ここで自動初期化
+                .build()
+        )
+        .invoke_handler(tauri::generate_handler![api_search_book])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
