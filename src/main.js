@@ -63,6 +63,7 @@ async function search_book() {
   else{
     if (targetInputEl.value != ""){
       try {
+        changeInputPossible(true)
         // Rust側から Book オブジェクト（または null）が返ってくる
         const book = await invoke("api_search_book", {isbn: targetInputEl.value});
         if (book) {
