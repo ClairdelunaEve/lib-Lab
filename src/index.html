@@ -26,7 +26,10 @@
     </div>
   </form>
 
-  <p id="search-result" class="status-msg"></p>
+  <div id="search-mode-content" class="book-grid"></div>
+  
+  <div id="register-mode-content" style="display: none;">
+    <p id="search-result" class="status-msg"></p>
 
   <div class="book-details">
     <div class="cover-area">
@@ -37,24 +40,23 @@
     <div class="form-area">
       <div class="input-group">
         <label>ISBN</label>
-        <input type="text" id="isbn-input" placeholder="10桁または13桁（任意）" disabled/>
+        <input type="text" id="isbn-input" placeholder="10桁または13桁（任意）" />
       </div>
       <div class="input-group">
         <label>タイトル</label>
-        <input type="text" id="title-input" placeholder="本のタイトル" disabled/>
+        <input type="text" id="title-input" placeholder="本のタイトル" />
       </div>
       <div class="input-group">
         <label>著者</label>
-        <input type="text" id="author-input" placeholder="著者名" disabled/>
+        <input type="text" id="author-input" placeholder="著者名" />
       </div> 
       <div class="input-group">
         <label>所在</label>
-        <input type="text" id="location-input" placeholder="場所" disabled/>
+        <input type="text" id="location-input" placeholder="場所" />
       </div> 
     </div>
   </div>
-  <div id="mode-content" style="display: none;">
-      <button id="db-register-btn">蔵書登録</button>
+    <button id="db-register-btn">蔵書登録</button>
   </div>
 </div>
   </body>
