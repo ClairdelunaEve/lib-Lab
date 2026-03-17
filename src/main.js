@@ -89,6 +89,8 @@ async function search_book() {
 }
 
 async function save_book() {
+  let btn = document.getElementById('save-btn');
+
   const bookData = {
     isbn: document.getElementById('isbn-input').value,
     title: document.getElementById('title-input').value,
@@ -97,24 +99,31 @@ async function save_book() {
     location: document.getElementById('location-input').value
   };
 
-  if (!bookData.title) return alert("タイトルは必須です");
+  if (!bookData.title){
+    document.getElementById('search-result').innerText = "タイトルの入力は必須です";
+    return
+  }
+  if (!bookData.cover_img.startsWith("https")){
+    bookData.cover_img = ""
+  }
 
   try {
+    btn.innerText = "保存中..."
+
     const sql = window.__TAURI__.sql;
     const db = await sql.load("sqlite:library.db");
 
-
-    console.log([bookData.isbn, bookData.title, bookData.author, bookData.cover_img, bookData.location])
     await db.execute(
       "INSERT INTO books (isbn, title, author, cover_img, location) VALUES ($1, $2, $3, $4, $5)",
       [bookData.isbn, bookData.title, bookData.author, bookData.cover_img, bookData.location]
     );
 
-    alert("蔵書に登録しました！");
-    // resetRegisterBook();
+    resetRegisterBook();
   } catch (err) {
     console.error("保存失敗:", err);
-    alert("データベースエラーが発生しました。");
+    document.getElementById('search-result').innerText = "データベースエラーが発生しました";
+  }finally{
+    btn.innerText = "蔵書登録";
   }
 }
 
@@ -147,36 +156,24 @@ async function loadLibrary() {
       
       // 画像がない場合のフォールバック処理
       const coverSrc = book.cover_img;
-
-      card.innerHTML = `
-        <div class="card-cover">
-          <img src="${coverSrc}" alt="${book.title}" loading="lazy">
-        </div>
-        <div class="card-info">
-          <p class="card-title">${book.title}</p>
-        </div>
-        <button class="delete-btn" onclick="deleteBook(${book.isbn})">削除</button>
-      `;
+      if (coverSrc != ""){
+        card.innerHTML = `
+          <div class="card-cover">
+            <img src="${coverSrc}" alt="${book.title}" loading="lazy">
+          </div>
+        `;
+      }else{
+        card.innerHTML = `
+          <div class="card-cover">
+            <div class="placeholder">${book.title}</div>
+          </div>
+        `;
+      }
+      
       libraryList.appendChild(card);
     });
   } catch (err) {
     console.error("蔵書読み込み失敗:", err);
-  }
-}
-
-// 削除機能もついでに実装！
-async function deleteBook(id) {
-  if (!confirm("この本を削除してもよろしいですか？")) return;
-
-  try {
-    const sql = window.__TAURI__.sql;
-    const db = await sql.load("sqlite:library.db");
-    await db.execute("DELETE FROM books WHERE isbn = $1", [isbn]);
-    
-    // 再読み込みして画面を更新
-    loadLibrary();
-  } catch (err) {
-    console.error("削除失敗:", err);
   }
 }
 
@@ -189,6 +186,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     
     db = await sql.load("sqlite:library.db");
     console.log("Database connected!");
+    loadLibrary()
   } catch (err) {
     console.error("Connection error:", err);
   }
@@ -213,10 +211,16 @@ window.addEventListener("DOMContentLoaded", async () => {
     e.preventDefault();
     search_book();
   });
-  document.getElementById("db-register-btn").addEventListener("click", (e) => {
+  const saveBtn = document.getElementById('save-btn');
+  saveBtn.onclick = async (e) => {
     e.preventDefault();
-    save_book();
-    console.log("保存処理")
-  });
+    e.stopPropagation();
+    saveBtn.disabled = true;
+    try{
+      await save_book();
+    }finally{
+      saveBtn.disabled = false;
+    }
+  };
 });
 });

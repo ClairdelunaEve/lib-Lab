@@ -4,10 +4,20 @@ use crate::models::Book;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
+use dotenvy::dotenv;
+use std::env;
+
 #[tauri::command]
 async fn api_search_book(isbn: String) -> Result<Option<Book>, String> {
+    // .envファイルを読み込む
+    dotenv().ok();
+    
+    // 環境変数からキーを取得
+    let api_key = env::var("BOOKS_API_KEY")
+        .map_err(|_| "API_KEY not found in .env")?;
+
     // Google Books APIのエンドポイント
-    let url = format!("https://www.googleapis.com/books/v1/volumes?q=isbn:{}", isbn);
+    let url = format!("https://www.googleapis.com/books/v1/volumes?q=isbn:{}&key={}", isbn, api_key);
     
     let response = reqwest::get(&url)
         .await
